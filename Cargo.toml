@@ -1,0 +1,11 @@
+[package]
+name = "grandfetch"
+version = "0.2.1"
+edition = "2021"
+description = "A customizable system information tool for the terminal"
+license = "MIT"
+readme = "README.md"
+
+[[bin]]
+name = "grandfetch"
+path = "src/main.rs"
