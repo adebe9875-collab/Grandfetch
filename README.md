@@ -188,3 +188,9 @@ Using Snap
 
 ```bash
 sudo snap install grandfetch
+```
+To download our project, you must write in windows 10/windows 11
+```bash
+scoop bucket add grandfetch https://github.com/adebe9875-collab/scoop-bucket.git
+scoop install grandfetch'
+```
