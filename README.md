@@ -44,7 +44,7 @@ Choose what should appear beside your system information:
   3) My own image (PNG, JPG, BMP, GIF or WebP)
 Choose 1, 2, or 3:
 ```
-<img src="test.svg" width="580">
+<img src="test.svg" width="980">
 
 
 For later changes, open the chooser again:
