@@ -34,10 +34,18 @@ jobs:
     runs-on: ${{ matrix.os }}
 
     steps:
-      - name: Checkout source
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
+      - name: Download source archive
+  shell: bash
+  env:
+    GH_TOKEN: ${{ github.token }}
+  run: |
+    curl --fail --location \
+      -H "Authorization: Bearer $GH_TOKEN" \
+      "https://api.github.com/repos/${GITHUB_REPOSITORY}/tarball/${GITHUB_SHA}" \
+      -o source.tar.gz
+    mkdir source
+    tar -xzf source.tar.gz -C source --strip-components=1
+    cp -a source/. .
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
