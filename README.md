@@ -179,7 +179,9 @@ Run the downloaded binary:
 
 MIT. See [LICENSE](LICENSE).
 
-src="https://snapcraft.io/grandfetch/embedded?button=black"
+<a href="https://snapcraft.io/grandfetch">
+  <img src="https://snapcraft.io/static/images/badges/en/snap-store-black.svg" alt="Get it from the Snap Store" />
+</a>
 
 ```bash
 sudo snap install grandfetch
