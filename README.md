@@ -178,6 +178,7 @@ Run the downloaded binary:
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
 Using Snap
 
 <a href="https://snapcraft.io/grandfetch">
