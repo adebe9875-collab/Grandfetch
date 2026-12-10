@@ -3,14 +3,15 @@ name: Grandfetch Cross-Platform Builds
 
 on:
   push:
-    branches: [main]
-    tags: ["v*"]
+    branches:
+      - main
+    tags:
+      - "v*"
   pull_request:
   workflow_dispatch:
 
 jobs:
   build:
-    name: Build ${{ matrix.name }}
     strategy:
       fail-fast: false
       matrix:
@@ -19,10 +20,12 @@ jobs:
             os: ubuntu-latest
             target: x86_64-unknown-linux-gnu
             binary: grandfetch
+
           - name: Windows
             os: windows-latest
             target: x86_64-pc-windows-msvc
             binary: grandfetch.exe
+
           - name: macOS
             os: macos-latest
             target: aarch64-apple-darwin
@@ -31,33 +34,29 @@ jobs:
     runs-on: ${{ matrix.os }}
 
     steps:
-      - - name: Download source
-  uses: actions/checkout@v4
-  with:
-    ref: ${{ github.ref }}
-    fetch-depth: 0
+      - name: Checkout source
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
         with:
           targets: ${{ matrix.target }}
 
-      - name: Build
+      - name: Build Grandfetch
         run: cargo build --release --target ${{ matrix.target }}
 
-      - name: Prepare executable
+      - name: Prepare files
         shell: bash
         run: |
           mkdir -p dist
           cp target/${{ matrix.target }}/release/${{ matrix.binary }} dist/
 
       - name: Create macOS DMG
-        if: matrix.name == 'macOS'
+        if: ${{ matrix.name == 'macOS' }}
         run: |
-          hdiutil create -volname Grandfetch \
-            -srcfolder dist \
-            -ov -format UDZO \
-            Grandfetch-macOS.dmg
+          hdiutil create -volname Grandfetch -srcfolder dist -ov -format UDZO Grandfetch-macOS.dmg
 
       - name: Upload executable
         uses: actions/upload-artifact@v4
@@ -66,7 +65,7 @@ jobs:
           path: dist/
 
       - name: Upload macOS DMG
-        if: matrix.name == 'macOS'
+        if: ${{ matrix.name == 'macOS' }}
         uses: actions/upload-artifact@v4
         with:
           name: Grandfetch-macOS-DMG
