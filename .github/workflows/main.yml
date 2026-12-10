@@ -7,11 +7,16 @@ on:
       - main
     tags:
       - "v*"
-  pull_request:
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   build:
+    name: Build ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+
     strategy:
       fail-fast: false
       matrix:
@@ -31,21 +36,23 @@ jobs:
             target: aarch64-apple-darwin
             binary: grandfetch
 
-    runs-on: ${{ matrix.os }}
-
     steps:
       - name: Download source archive
-  shell: bash
-  env:
-    GH_TOKEN: ${{ github.token }}
-  run: |
-    curl --fail --location \
-      -H "Authorization: Bearer $GH_TOKEN" \
-      "https://api.github.com/repos/${GITHUB_REPOSITORY}/tarball/${GITHUB_SHA}" \
-      -o source.tar.gz
-    mkdir source
-    tar -xzf source.tar.gz -C source --strip-components=1
-    cp -a source/. .
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          curl --fail --location --retry 3 \
+            -H "Authorization: Bearer ${GH_TOKEN}" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${REPOSITORY}/tarball/${REF_NAME}" \
+            -o source.tar.gz
+
+          mkdir source
+          tar -xzf source.tar.gz -C source --strip-components=1
+          cp -a source/. .
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
@@ -55,16 +62,21 @@ jobs:
       - name: Build Grandfetch
         run: cargo build --release --target ${{ matrix.target }}
 
-      - name: Prepare files
+      - name: Prepare executable
         shell: bash
         run: |
           mkdir -p dist
-          cp target/${{ matrix.target }}/release/${{ matrix.binary }} dist/
+          cp "target/${{ matrix.target }}/release/${{ matrix.binary }}" dist/
 
       - name: Create macOS DMG
         if: ${{ matrix.name == 'macOS' }}
         run: |
-          hdiutil create -volname Grandfetch -srcfolder dist -ov -format UDZO Grandfetch-macOS.dmg
+          hdiutil create \
+            -volname Grandfetch \
+            -srcfolder dist \
+            -ov \
+            -format UDZO \
+            Grandfetch-macOS.dmg
 
       - name: Upload executable
         uses: actions/upload-artifact@v4
