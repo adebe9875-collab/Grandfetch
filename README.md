@@ -186,14 +186,6 @@ MIT. See [LICENSE](LICENSE).
 
 Using Snap
 
-<a href="https://snapcraft.io/grandfetch">
-  <img src="https://snapcraft.io/static/images/badges/en/snap-store-black.svg" alt="Get it from the Snap Store" />
-</a>
-
-
-```bash
-sudo snap install grandfetch
-```
 To download our project, you must write in windows 10/windows 11
 ```bash
 scoop bucket add grandfetch https://github.com/adebe9875-collab/scoop-bucket.git
