@@ -1,0 +1,70 @@
+
+name: Grandfetch Cross-Platform Builds
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build ${{ matrix.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Linux
+            os: ubuntu-latest
+            target: x86_64-unknown-linux-gnu
+            binary: grandfetch
+          - name: Windows
+            os: windows-latest
+            target: x86_64-pc-windows-msvc
+            binary: grandfetch.exe
+          - name: macOS
+            os: macos-14
+            target: aarch64-apple-darwin
+            binary: grandfetch
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Download source
+        uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+
+      - name: Build
+        run: cargo build --release --target ${{ matrix.target }}
+
+      - name: Prepare executable
+        shell: bash
+        run: |
+          mkdir -p dist
+          cp target/${{ matrix.target }}/release/${{ matrix.binary }} dist/
+
+      - name: Create macOS DMG
+        if: matrix.name == 'macOS'
+        run: |
+          hdiutil create -volname Grandfetch \
+            -srcfolder dist \
+            -ov -format UDZO \
+            Grandfetch-macOS.dmg
+
+      - name: Upload executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: Grandfetch-${{ matrix.name }}
+          path: dist/
+
+      - name: Upload macOS DMG
+        if: matrix.name == 'macOS'
+        uses: actions/upload-artifact@v4
+        with:
+          name: Grandfetch-macOS-DMG
+          path: Grandfetch-macOS.dmg
