@@ -1,0 +1,24 @@
+name: grandfetch
+base: core26
+version: '0.3.0'
+summary: Customizable cross-platform system information tool
+description: |
+  Grandfetch is a customizable, Rust-based system-information tool that prints
+  system details in the terminal alongside a logo or a custom image.
+license: MIT
+grade: stable
+confinement: strict
+
+apps:
+  grandfetch:
+    command: bin/grandfetch
+    plugs:
+      - home
+      - hardware-observe
+      - mount-observe
+      - system-observe
+
+parts:
+  grandfetch:
+    plugin: rust
+    source: .

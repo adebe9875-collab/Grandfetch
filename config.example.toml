@@ -1,0 +1,16 @@
+logo = "auto" # auto | grandfetch | custom | image | none
+custom_logo = ""
+custom_image = ""
+image_width = 24
+color = "cyan" # cyan | green | yellow | blue | magenta | red | white
+show_host = true
+show_kernel = true
+show_uptime = true
+show_cpu = true
+show_memory = true
+show_disk = true
+show_desktop = true
+show_user = true
+show_shell = true
+show_terminal = true
+show_arch = true

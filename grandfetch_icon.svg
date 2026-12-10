@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="gfGrad" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0%" stop-color="#00E5FF"/>
+      <stop offset="48%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#FF7A18"/>
+    </linearGradient>
+    <linearGradient id="promptGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00E5FF"/>
+      <stop offset="100%" stop-color="#FF8C2A"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded square app icon background -->
+  <rect x="24" y="24" width="464" height="464" rx="108" fill="url(#bgGrad)"/>
+
+  <!-- Terminal prompt chevron '>' -->
+  <path d="M116 174 L196 256 L116 338" fill="none" stroke="url(#promptGrad)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M138 206 L188 256 L138 306" fill="none" stroke="#0F172A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+
+  <!-- Underscore '_' -->
+  <line x1="216" y1="304" x2="262" y2="304" stroke="url(#promptGrad)" stroke-width="14" stroke-linecap="round"/>
+
+  <!-- Stylized G with circuit traces -->
+  <path d="M366 196 C352 164 322 146 284 146 C228 146 186 192 186 256 C186 320 228 366 286 366 C342 366 378 330 378 272 L378 256 L292 256"
+        fill="none" stroke="url(#gfGrad)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Inner circuit trace lines & nodes -->
+  <path d="M342 182 L310 182" fill="none" stroke="#FF8C2A" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="304" cy="182" r="5" fill="#0F172A" stroke="#FF8C2A" stroke-width="3.5"/>
+
+  <path d="M352 280 L306 280" fill="none" stroke="#38BDF8" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="300" cy="280" r="5" fill="#0F172A" stroke="#38BDF8" stroke-width="3.5"/>
+
+  <path d="M342 332 L308 332" fill="none" stroke="#FF8C2A" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="302" cy="332" r="5" fill="#0F172A" stroke="#FF8C2A" stroke-width="3.5"/>
+</svg>
