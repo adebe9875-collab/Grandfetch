@@ -31,8 +31,11 @@ jobs:
     runs-on: ${{ matrix.os }}
 
     steps:
-      - name: Download source
-        uses: actions/checkout@v4
+      - - name: Download source
+  uses: actions/checkout@v4
+  with:
+    ref: ${{ github.ref }}
+    fetch-depth: 0
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
