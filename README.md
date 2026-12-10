@@ -1,6 +1,7 @@
+<img src="grandfetch_icon.svg" width="180">
+
 # Grandfetch
 
-<img src="grandfetch_icon.svg" width="180">
 
 **Grandfetch 0.3.0** is a customizable, Rust-based system-information tool for Linux, Windows, and macOS, with best-effort support for the BSD family. It prints system information in the terminal beside a built-in system logo, the Grandfetch logo, a custom ASCII logo, or your own image.
 
